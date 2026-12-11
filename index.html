@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chez Nous · French café on Haverstock Hill, Belsize Park</title>
+  <meta name="claude:search" content="A sample website for Chez Nous, a French café in Belsize Park. The whole page sits over a 3D model of the café's shopfront, and scrolling moves the street from morning to night. Cream menu cards, a red-and-slate palette, script signage type.">
+  <meta name="description" content="Chez Nous is a French café at 157 Haverstock Hill, Belsize Park, London NW3. Coffee and breakfast, lunch on the pavement terrace, dinner and wine in the evening.">
+  <meta name="theme-color" content="#2c3337">
+  <meta property="og:title" content="Chez Nous · French café, Belsize Park">
+  <meta property="og:description" content="Coffee in the morning, lunch on the terrace, dinner when the lanterns come on. 157 Haverstock Hill, NW3.">
+  <meta property="og:type" content="restaurant">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c3337'/%3E%3Cpath d='M17 26h30q-1 18-15 19-14-1-15-19z' fill='none' stroke='%23f7f2e8' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M47 30a6 6 0 0 1 0 10' fill='none' stroke='%23f7f2e8' stroke-width='4'/%3E%3Cpath d='M12 51h40' stroke='%23c62b2f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/YoungSerif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Yellowtail.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/AlbertSans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- The shopfront, in 3D, behind everything. Scrolling moves the camera and the time of day. -->
+  <div class="stage" aria-hidden="true">
+    <canvas class="stage__gl" data-scene></canvas>
+    <div class="stage__shade"></div>
+  </div>
+
+  <header class="bar" data-bar>
+    <a class="mark" href="#top" aria-label="Chez Nous, back to top">Chez Nous</a>
+    <p class="clock" aria-hidden="true">
+      <span class="clock__face" data-dial><i></i><i></i></span>
+      <span data-clock>8:00</span><small data-ampm>am</small>
+    </p>
+    <a class="btn btn--sm" href="tel:+442074833373"><span class="hide-s">Call 020 7483 3373</span><span class="show-s">Call</span></a>
+  </header>
+
+  <main id="main">
+    <section class="stop stop--hero" id="top" data-stop="0">
+      <div class="hero">
+        <p class="kicker">French café &middot; Belsize Park</p>
+        <h1 class="hero__title">Come round <span class="script">to ours.</span></h1>
+        <p class="hero__lede"><span lang="fr">Chez nous</span> is French for “at ours”. Coffee in the morning, lunch on the pavement, dinner when the lanterns come on.</p>
+        <div class="hero__actions">
+          <a class="btn btn--red" href="tel:+442074833373">Call to book</a>
+          <a class="btn btn--ghost" href="#visit">Find us</a>
+        </div>
+      </div>
+      <p class="cue" aria-hidden="true"><span class="cue__line"></span>Scroll to spend the day here</p>
+    </section>
+
+    <section class="stop" id="morning" data-stop="1" aria-labelledby="h-morning">
+      <article class="card" data-reveal>
+        <p class="card__time"><span class="script">8 o’clock</span><span>Le matin</span></p>
+        <h2 id="h-morning">First coffee, out front.</h2>
+        <p>Take a wicker chair on the pavement before Haverstock Hill gets busy, or a table inside under the globe lights. Coffee, a cappuccino, and a proper breakfast: a full English or eggs Benedict.</p>
+      </article>
+    </section>
+
+    <section class="stop" id="lunch" data-stop="2" aria-labelledby="h-lunch">
+      <article class="card" data-reveal>
+        <p class="card__time"><span class="script">1 o’clock</span><span>Le déjeuner</span></p>
+        <h2 id="h-lunch">A special every day, and a set menu.</h2>
+        <p>Light French café cooking at prices that don’t ask much. The red tablecloths by the door go first when the sun’s out.</p>
+        <div class="carte" id="menu">
+          <h3 class="carte__head"><span class="script">La carte</span><span class="carte__note">A taste of it</span></h3>
+          <ul class="carte__list">
+            <li><span>Full English breakfast</span><small>Morning</small></li>
+            <li><span>Eggs Benedict</span><small>Morning</small></li>
+            <li><span>Soup of the day</span></li>
+            <li><span>Paninis</span></li>
+            <li><span>Penne and spaghetti</span></li>
+            <li><span>Chicken à la crème</span><small>A regulars’ favourite</small></li>
+            <li><span>Scampi with chips and peas</span></li>
+            <li><span>Schnitzel</span></li>
+            <li><span>Cheesecake</span></li>
+          </ul>
+          <p class="carte__foot">Vegetarian, vegan and gluten-free options. Ask at the counter for today’s special.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="stop" id="evening" data-stop="3" aria-labelledby="h-evening">
+      <article class="card" data-reveal>
+        <p class="card__time"><span class="script">Half seven</span><span>Le soir</span></p>
+        <h2 id="h-evening">When the lanterns come on.</h2>
+        <p>Dinner inside by the dark wood and the ceiling fans, or out front with a bottle of house red while the hill goes by.</p>
+        <p class="card__aside">Private parties on request. <a href="tel:+442074833373">Call us</a> and we’ll set it up.</p>
+      </article>
+    </section>
+
+    <section class="stop stop--last" id="visit" data-stop="4" aria-labelledby="h-visit">
+      <article class="card card--visit" data-reveal>
+        <p class="card__time"><span class="script">À bientôt</span><span>Find us</span></p>
+        <h2 id="h-visit">157 Haverstock Hill</h2>
+        <dl class="facts">
+          <div><dt>Address</dt><dd>157 Haverstock Hill<br>Belsize Park, London NW3 4QT</dd></div>
+          <div><dt>Tube</dt><dd>Belsize Park, Northern line</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+442074833373">020 7483 3373</a></dd></div>
+          <div><dt>Open</dt><dd>Breakfast till late, until 11pm most nights.<br>Call for today’s hours.</dd></div>
+        </dl>
+        <div class="hero__actions">
+          <a class="btn btn--red" href="tel:+442074833373">Call to book</a>
+          <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&amp;query=Chez%20Nous%2C%20157%20Haverstock%20Hill%2C%20London%20NW3%204QT" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="mark">Chez Nous</p>
+    <p>157 Haverstock Hill, London NW3 4QT &middot; <a href="tel:+442074833373">020 7483 3373</a></p>
+    <p class="foot__small">Tables outside on the pavement, all day. <a href="https://www.instagram.com/cheznousbelsizepark/" target="_blank" rel="noopener">Instagram</a></p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
